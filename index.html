@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Майская типография — печать в Ангарске от 1 экземпляра</title>
+  <meta name="description" content="Печать визиток, буклетов, плакатов, упаковки в Ангарске. Бесплатная доставка по городу, срочные заказы, бесплатный макет. От 1 штуки!" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === ОБЩИЕ НАСТРОЙКИ === */
+    :root {
+      --gold: #D4AF37;
+      --dark: #222;
+      --light: #f8f8f8;
+      --gray: #555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background-color: var(--light);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: var(--gold);
+      color: white;
+      font-weight: 600;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s, transform 0.2s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: #b8962e;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      margin-left: 15px;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--gold);
+      color: white;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 32px;
+    }
+
+    /* === ШАПКА === */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .phone-icon {
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    /* === HERO === */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1607062511978-6a156947a62d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* === УСЛУГИ === */
+    .services {
+      background-color: white;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      color: var(--gray);
+    }
+
+    /* === ПОЧЕМУ МЫ? === */
+    .why-us {
+      background-color: var(--light);
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .feature {
+      text-align: center;
+      max-width: 220px;
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* === ГАЛЕРЕЯ === */
+    .gallery {
+      background-color: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      height: 250px;
+      background-color: #eee;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* === ОТЗЫВЫ === */
+    .testimonials {
+      background-color: var(--light);
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .testimonial-card:before {
+      content: "'";
+      font-size: 80px;
+      color: var(--gold);
+      opacity: 0.1;
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-family: serif;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .testimonials-slider {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* === ФОРМА === */
+    .quick-calc {
+      background-color: var(--gold);
+      color: white;
+      text-align: center;
+    }
+
+    .quick-calc h2 {
+      margin-bottom: 30px;
+      color: white;
+    }
+
+    .calc-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* === ПОДВАЛ === */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 50px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .footer-col h3:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 2px;
+      background-color: var(--gold);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #ccc;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 20px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      font-size: 14px;
+    }
+    /* === ФОРМА === */
+.quick-calc {
+  background-color: var(--gold);
+  color: white;
+  text-align: center;
+}
+
+.quick-calc h2 {
+  margin-bottom: 30px;
+  color: white;
+}
+
+.calc-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--dark); /* Явно задаём тёмный цвет для label */
+}
+
+.form-group select,
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--dark); /* Цвет текста внутри полей */
+  background-color: white; /* Гарантируем белый фон */
+}
+
+/* Цвет placeholder */
+.form-group input::placeholder,
+.form-group select {
+  color: #999;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.checkbox-item input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+.checkbox-item label {
+  color: var(--dark); /* Чёткий цвет подписей к чекбоксам */
+}
+
+    /* === МОБИЛЬНАЯ АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .hero-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .quick-calc .calc-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">Май<span>ская</span> типография</a>
+      <button class="mobile-menu-btn">☰</button>
+      <nav class="nav-menu">
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#prices">Цены</a>
+        <a href="#portfolio">Галерея</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-cta">
+        <span class="phone-icon">📞</span>
+        <a href="tel:+73952456789" class="btn">Заказать звонок</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <h1>Печать в Ангарске — без посредников и срочных задержек</h1>
+      <p>От 1 экземпляра • Бесплатная доставка по городу • Срочные заказы — от 1 часа</p>
+      <div class="hero-btns">
+        <a href="#quick-calc" class="btn">Рассчитать стоимость</a>
+        <a href="#portfolio" class="btn btn-secondary">Посмотреть работы</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title">Что мы печатаем</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🖨️</div>
+          <h3>Визитки</h3>
+          <p>От 50 ₽/шт. Матовые, глянцевые, с ламинацией и тиснением</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📄</div>
+          <h3>Буклеты & Каталоги</h3>
+          <p>Скручивание, перфорация, обложки с ламинацией. От 100 шт.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📢</div>
+          <h3>Плакаты & Постеры</h3>
+          <p>А3, А2, А1. На бумаге, пленке, холсте. Для мероприятий и рекламы</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📦</div>
+          <h3>Упаковка</h3>
+          <p>Коробки, пакеты, этикетки — печать на картоне, гофре, фольге</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📑</div>
+          <h3>Документы</h3>
+          <p>Отчёты, дипломы, брошюры — офсет и цифровая печать</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Индивидуально</h3>
+          <p>Печать на дереве, ткани, стекле, металле — ваша фантазия — наша задача</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОЧЕМУ МЫ? -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <h2 class="section-title">Почему выбирают нас в Ангарске</h2>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🚚</div>
+          <h3>Бесплатная доставка</h3>
+          <p>По всему Ангарску — в тот же день, до 18:00</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <h3>Бесплатный макет</h3>
+          <p>Наши дизайнеры оформят ваш заказ — даже если вы не знаете, как это сделать</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⏱️</div>
+          <h3>Сроки от 1 часа</h3>
+          <p>Нужно срочно? Приезжайте — сделаем за час. Или заберём на следующий день — без переплат.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💰</div>
+          <h3>Цена без скрытых платежей</h3>
+          <p>Вы платите только за то, что заказали. Никаких «допуслуг» и навязанных опций.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <section class="gallery" id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Наши работы</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1610977227656-624592498065?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Визитки"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1603592655757-254932136833?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Буклет"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1585558886952-81285960982c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Плакат"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1576720188522-405658020195?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Упаковка"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1585558886952-81285960982c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Печать на картоне"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600286543261-278412212819?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Индивидуальная печать"></div>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="#" class="btn">Посмотреть все работы</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="testimonials" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Отзывы клиентов из Ангарска</h2>
+      <div class="testimonials-slider">
+        <div class="testimonial-card">
+          <p class="testimonial-text">Заказывал визитки для своей автосервисной мастерской — сделали за 2 часа, привезли прямо на улицу Заводскую. Цвет идеальный! Спасибо!</p>
+          <p class="testimonial-author">— Алексей, владелец «АвтоСервис+»</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">Работаю с Майской типографией уже 2 года. Всегда честно, быстро и без лишних вопросов. Даже в выходные — звонишь, и всё делают.</p>
+          <p class="testimonial-author">— Елена, директор «Ангарск-Маркет»</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">Наша школа печатает дипломы и буклеты здесь. Уже не ищем больше — только Майская. Дети в восторге от качества!</p>
+          <p class="testimonial-author">— Ольга, завуч школы №12</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМА БЫСТРОГО РАСЧЁТА -->
+  <section class="quick-calc" id="quick-calc">
+    <div class="container">
+      <h2>Хотите узнать цену за 30 секунд?</h2>
+      <form class="calc-form">
+        <div class="form-group">
+          <label for="product">Тип печати</label>
+          <select id="product" required>
+            <option value="">Выберите тип</option>
+            <option value="vizitki">Визитки</option>
+            <option value="buklety">Буклеты</option>
+            <option value="plakaty">Плакаты</option>
+            <option value="upakovka">Упаковка</option>
+            <option value="dokumenty">Документы</option>
+            <option value="individual">Индивидуально</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quantity">Количество</label>
+          <input type="number" id="quantity" placeholder="Например: 500" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="size">Размер</label>
+          <select id="size" required>
+            <option value="">Выберите размер</option>
+            <option value="a6">A6</option>
+            <option value="a5">A5</option>
+            <option value="a4">A4</option>
+            <option value="a3">A3</option>
+            <option value="a2">A2</option>
+            <option value="custom">Другой</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Дополнительно</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="lamination">
+              <label for="lamination">Ламинация</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="foil">
+              <label for="foil">Тиснение фольгой</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="delivery">
+              <label for="delivery">Доставка по Ангарску</label>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn">Рассчитать стоимость</button>
+      </form>
+      <p style="margin-top: 20px; font-size: 16px;">Мы перезвоним в течение 15 минут. Или звоните нам: <a href="tel:+73952456789" style="color: white; font-weight: 600;">+7 (3952) 45-67-89</a></p>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Контакты</h3>
+          <p>📍 Ангарск, ул. Печатников, д. 12<br>
+             📞 +7 (3952) 45-67-89<br>
+             ✉️ info@majskaja-tipografija.ru<br>
+             🕒 Пн–Пт: 9:00–21:00 | Сб–Вс: 10:00–19:00</p>
+        </div>
+        <div class="footer-col">
+          <h3>Услуги</h3>
+          <ul>
+            <li><a href="#services">Визитки</a></li>
+            <li><a href="#services">Буклеты</a></li>
+            <li><a href="#services">Плакаты</a></li>
+            <li><a href="#services">Упаковка</a></li>
+            <li><a href="#services">Документы</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Информация</h3>
+          <ul>
+            <li><a href="#">О компании</a></li>
+            <li><a href="#">Доставка по Ангарску</a></li>
+            <li><a href="#">Цены</a></li>
+            <li><a href="#">Политика конфиденциальности</a></li>
+            <li><a href="#">Согласие на обработку данных</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Социальные сети</h3>
+          <div class="social-links">
+            <a href="#">VK</a>
+            <a href="#">Telegram</a>
+            <a href="#">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 Майская типография. Все права защищены. Сделано с ❤️ для Ангарска
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+
+    mobileBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Плавный скролл по якорям
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+
+        // Закрываем мобильное меню после клика
+        if (window.innerWidth <= 768) {
+          navMenu.classList.remove('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
